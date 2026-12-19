@@ -1,0 +1,144 @@
+# Implementation Log — Portfolio Website
+
+| Field | Value |
+|---|---|
+| Project | Project 01 — Personal Portfolio Website |
+| Owner | Anurag Sarkar |
+| Repository | Local workspace; repository URL not created |
+| Production URL | Not created or verified |
+
+## Task status
+
+| Task | Status | Started | Completed | Approved by owner |
+|---|---|---|---|---|
+| T01 | Awaiting review | 2026-12-19 | 2026-12-19 | No |
+| T02 | Not started | | | |
+| T03 | Not started | | | |
+| T04 | Not started | | | |
+| T05 | Not started | | | |
+
+---
+
+## T01 — Project scaffolding, dependency installation, development configuration and GitHub Copilot instructions
+
+**Date:** 2026-12-19
+**Status:** Awaiting review
+
+### Readiness assessment
+
+- The workspace contained only `docs/` before implementation.
+- Node.js 22.24.0 and npm 10.9.9 were confirmed.
+- The approved specification and owner decisions are recorded in `docs/Project_01_Portfolio_Specification.md`.
+- The initial Vite 5/Vitest 2 dependency baseline was audited and found to have 6 dev-tool vulnerabilities (3 moderate, 3 critical). A minimal security-driven correction was applied to Vite 7.3.8, `@vitejs/plugin-react` 5.2.0 and Vitest 5.1.2.
+- React 18.3.1, TypeScript 5.6.3, Tailwind CSS 3.4.19, jsdom 25.0.1 and lucide-react 0.468.0 were retained.
+
+### Owner decisions recorded
+
+- Implementation uses the CV-derived professional information in the specification.
+- Independent CV verification remains pending manual owner action before production deployment.
+- Public email display is disabled.
+- Download CV remains disabled because no approved public `resume.pdf` was supplied.
+- Project 3 and Project 5 wording was corrected without changing numerical achievements or business outcomes.
+- Existing external links remain in the specification and require manual verification before deployment.
+- No commit or push was performed.
+
+### Work completed
+
+- Scaffolded the application in the existing workspace root, preserving `docs/`.
+- Replaced the latest-template React 19/Vite 8 demo scaffold with the approved React 18/Tailwind 3 toolchain.
+- Configured strict TypeScript, ESLint 9, Tailwind, PostCSS, Vitest, jsdom and Testing Library.
+- Created the placeholder App and smoke test.
+- Created the project favicon, README placeholder, `.gitignore` and GitHub Copilot instructions.
+- Added the approved specification corrections.
+
+### Files created or modified
+
+- `package.json`, `package-lock.json`
+- `vite.config.ts`, `tsconfig.json`, `tsconfig.app.json`, `tsconfig.node.json`
+- `eslint.config.js`, `tailwind.config.js`, `postcss.config.js`
+- `index.html`, `public/favicon.svg`
+- `src/main.tsx`, `src/App.tsx`, `src/index.css`
+- `src/App.test.tsx`, `src/test/setup.ts`
+- `.github/copilot-instructions.md`, `.gitignore`, `README.md`
+- `docs/Project_01_Portfolio_Specification.md`, `docs/implementation-log.md`
+
+### Commands run and results
+
+| Command | Result | Notes |
+|---|---|---|
+| `npx --yes create-vite@latest .t01-scaffold --template react-ts` | Pass | Scaffolded into a temporary named directory because `docs/` made the root non-empty |
+| `npm install` | Pass | Initial install completed; npm reported 6 dev-tool vulnerabilities |
+| `npm ls --depth=0` | Pass | Initial and final direct dependency trees resolved |
+| `npm outdated` | Exit 1 | Recorded newer major and minor versions; no automatic upgrades were performed beyond the security correction |
+| `npm audit --omit=dev` | Pass | 0 production vulnerabilities |
+| `npm audit` | Fail before correction | Found 3 moderate and 3 critical dev-tool vulnerabilities |
+| `npm install --save-dev vite@^7.3.1 @vitejs/plugin-react@^5.1.1 vitest@^5.1.2` | Pass | Security-driven compatible correction |
+| `npm audit` | Pass after correction | 0 vulnerabilities |
+| `npm run lint` | Pass | ESLint completed with exit code 0 |
+| `npm run test` | Pass | 1 test file passed, 1 test passed |
+| `npm run build` | Pass after Jest DOM type fix | TypeScript and Vite production build completed |
+| `npm run dev -- --host 127.0.0.1` | Pass | Started successfully; `curl.exe -I http://127.0.0.1:5173/` returned HTTP 200 |
+
+### Completed checks
+
+- Node.js 22 environment confirmed.
+- Direct dependency versions resolved and no peer-dependency warnings were reported.
+- Security audit reports 0 vulnerabilities after the Vite/Vitest correction.
+- Strict TypeScript mode and unused-code compiler checks are enabled.
+- ESLint 9 flat configuration is active and forbids explicit `any`.
+- Tailwind directives and design tokens are configured.
+- Vitest 5/jsdom 25 smoke test passes.
+- Production build exits with code 0.
+- Dev server responds with HTTP 200.
+- No commit or push was performed.
+- `public/resume.pdf` was not created.
+
+### Manual checks pending
+
+- Visual confirmation of the dark navy placeholder and Tailwind rendering in a browser.
+- Independent CV verification.
+- Verification of LinkedIn, GitHub, existing portfolio and project links.
+- Sanitized public CV approval and `resume.pdf` addition.
+- Production deployment and production URL verification.
+
+### Issues encountered and resolutions
+
+1. The latest create-vite template generated React 19/Vite 8/demo files and oxlint. It was replaced with the approved React 18/Vite/Tailwind/ESLint/Vitest configuration.
+2. The initial Vite 5/Vitest 2 baseline had 6 audit findings. It was replaced with Vite 7.3.8, plugin-react 5.2.0 and Vitest 5.1.2, retaining the other approved major generations.
+3. The first build failed because `toBeInTheDocument` lacked Vitest-specific type augmentation. The setup changed to `@testing-library/jest-dom/vitest`; lint, test and build then passed.
+
+### Deviations from the specification
+
+- Vite and Vitest were upgraded from their original baseline because the approved baseline had actual published security findings.
+- Lucide React is exact-pinned to 0.468.0 rather than a range.
+- `@testing-library/dom` is explicitly installed.
+- The T01 template is implemented at the repository root, not in a nested project directory.
+
+### Open items / not verified
+
+- Browser visual check.
+- Independent CV verification.
+- External-link verification.
+- Approved public resume PDF.
+- Production deployment.
+
+### Suggested commit message
+
+`chore: scaffold Vite React TypeScript project with Tailwind, ESLint, Vitest and Copilot instructions`
+
+### Owner review
+
+- [ ] Code reviewed
+- [ ] Content checked against the CV
+- [ ] Approved to proceed
+
+**Review notes:**
+
+T02 must not begin until the owner approves T01.
+
+---
+
+## T02 readiness status
+
+- T02 is not started.
+- T02 is ready to begin only after written owner approval of T01.
