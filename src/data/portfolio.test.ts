@@ -34,4 +34,27 @@ describe('portfolio data', () => {
     }
     expect(portfolio.resume.enabled).toBe(false)
   })
+
+  it('audits every external URL and phone-like privacy patterns', () => {
+    const externalUrls = [
+      ...portfolio.contacts.map((contact) => contact.url),
+      ...portfolio.projects.flatMap((project) => [project.githubUrl, project.liveUrl]),
+    ].filter((url): url is string => typeof url === 'string')
+
+    for (const url of externalUrls) {
+      expect(url.startsWith('https://') || url.startsWith('mailto:')).toBe(true)
+      expect(url).not.toContain(' ')
+    }
+
+    const serialized = JSON.stringify(portfolio)
+    expect(serialized).not.toMatch(/\+91/)
+    expect(serialized).not.toMatch(/\b\d{10,}\b/)
+  })
+
+  it('defines navigation items with valid section targets', () => {
+    for (const item of portfolio.navigation) {
+      expect(item.href).toMatch(/^#[a-z-]+$/)
+      expect(['#about', '#experience', '#skills', '#projects', '#education', '#contact']).toContain(item.href)
+    }
+  })
 })

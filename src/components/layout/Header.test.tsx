@@ -24,4 +24,21 @@ describe('Header', () => {
     fireEvent.keyDown(document, { key: 'Escape' })
     expect(screen.getByRole('button', { name: 'Open navigation menu' })).toHaveAttribute('aria-expanded', 'false')
   })
+
+  it('closes the mobile menu when a navigation link is clicked', () => {
+    render(<Header navigation={portfolio.navigation} personal={portfolio.personal} />)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Open navigation menu' }))
+    const mobileNav = document.getElementById('mobile-navigation')
+    expect(mobileNav).not.toBeNull()
+    if (mobileNav) {
+      const projectsLink = screen.getAllByText('Projects').find((element) => mobileNav.contains(element))
+      expect(projectsLink).toBeDefined()
+      if (projectsLink) {
+        fireEvent.click(projectsLink)
+      }
+    }
+
+    expect(screen.getByRole('button', { name: 'Open navigation menu' })).toHaveAttribute('aria-expanded', 'false')
+  })
 })

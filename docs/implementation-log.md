@@ -14,8 +14,8 @@
 | T01 | Approved | 2026-12-19 | 2026-12-19 | Yes |
 | T02 | Approved | 2026-12-19 | 2026-12-19 | Yes |
 | T03 | Approved | 2026-12-19 | 2026-12-19 | Yes |
-| T04 | Awaiting review | 2026-12-19 | 2026-12-19 | No |
-| T05 | Not started | | | |
+| T04 | Approved | 2026-12-19 | 2026-12-19 | Yes |
+| T05 | Complete | 2026-12-19 | 2026-12-19 | No |
 
 ---
 
@@ -449,7 +449,137 @@ T05 must not begin until the owner approves T04.
 
 ---
 
-## T05 readiness status
+## T05 — Automated testing, debugging, documentation and deployment preparation
 
-- T05 is not started.
-- T05 is ready to begin only after written owner approval of T04.
+**Date:** 2026-12-19
+**Status:** Complete; final readiness report prepared
+
+### Work completed
+
+- Reviewed the complete application against the T01–T05 specification.
+- Added T05 link-audit and privacy tests.
+- Added navigation target coverage and mobile link-close coverage.
+- Added exact GitHub and Live App URL assertions.
+- Wrote the complete `README.md` with setup, architecture, testing and Vercel instructions.
+- Confirmed no `vercel.json` is needed for the standard Vite deployment.
+- Ran the production build and preview server.
+- Recorded manual browser limitations and destination reachability without fabricating deployment results.
+
+### Files created or modified
+
+- `README.md`
+- `src/data/portfolio.test.ts`
+- `src/components/layout/Header.test.tsx`
+- `src/components/sections/Projects.test.tsx`
+- `docs/implementation-log.md`
+
+### Commands run and results
+
+| Command | Result | Notes |
+|---|---|---|
+| `npm run lint` | Pass | Exit code 0 |
+| `npm run test` | Pass | 10 test files; 18 tests passed |
+| `npm run build` | Pass | Strict TypeScript and Vite production build completed |
+| `npm audit` | Pass | 0 vulnerabilities |
+| `npm run preview -- --host 127.0.0.1` | Pass | Production preview served at `http://127.0.0.1:4173/` |
+| `curl.exe -I http://127.0.0.1:4173/` | Pass | HTTP 200 |
+| `git status --short --branch` | Pass | Workspace changes listed; no commit or push |
+| `git ls-files` filename scan | Pass | No tracked `.env`, resume, private CV or private-PDF filenames |
+| Sensitive-file filesystem scan | Pass | No `.env`, resume PDF or private-PDF file found |
+| External destination HTTP checks | Partial | GitHub and Gamma returned 200; Streamlit endpoints returned 303 redirects; LinkedIn returned 999 bot protection |
+
+### Automated checks performed
+
+- Data integrity for required strings and reverse-chronological experience.
+- Navigation items use valid `#` targets.
+- Mobile menu Escape and link-click closure.
+- Conditional Download CV behavior in enabled and disabled states.
+- Contact email visibility and absence of form controls.
+- Footer name, dynamic year and navigation.
+- Exactly one `h1` and all section IDs.
+- Five project cards, exactly two GitHub links and exactly two Live App links.
+- Exact Project 1 and Project 2 GitHub and Live App URLs.
+- Professional project cards contain no links.
+- Link audit requires `https://` or `mailto:` and no spaces.
+- Privacy audit rejects `+91` and 10-or-more digit phone-like patterns.
+- Repository secret/private-data search found no secret values or private CV files.
+
+### Production preview smoke results
+
+| Check | Result | Notes |
+|---|---|---|
+| Preview loads | Pass | HTTP 200 at local preview |
+| Console errors | Pass | No console errors observed during reload |
+| 320px width | Pass | No horizontal overflow |
+| 375px width | Pass | No horizontal overflow |
+| 768px width | Pass | No horizontal overflow |
+| 1024px width | Pass | No horizontal overflow |
+| 1280px width | Pass | No horizontal overflow |
+| 1920px width | Pass | No horizontal overflow |
+| Header navigation targets | Pass | All six targets resolve to existing IDs |
+| Mobile menu link click | Pass | Menu closes and hash changes to `#projects` |
+| Project links | Pass | Exact two GitHub and two Live App URLs |
+| Download CV | Pass / hidden | No public resume exists and `resume.enabled` remains false |
+| Favicon, title and description | Pass | Metadata loaded in the preview |
+| Footer and Contact | Pass | Contact, Footer and no form controls are present |
+
+### External destination verification
+
+- GitHub project 1: HTTP 200 reachability.
+- GitHub project 2: HTTP 200 reachability.
+- Streamlit project 1: HTTP 303 redirect; destination is hosted separately and may wake before loading.
+- Streamlit project 2: HTTP 303 redirect; destination is hosted separately and may wake before loading.
+- LinkedIn: HTTP 999 from destination bot protection; profile content was not manually confirmed.
+- GitHub profile: HTTP 200 reachability.
+- Existing Gamma portfolio: HTTP 200 reachability.
+- Project and profile content should receive final manual verification before production deployment.
+
+### Issues encountered and resolutions
+
+- T05 strengthened coverage without source-code defects.
+- README was corrected to remove a duplicated script entry.
+- One external-check PowerShell command initially had a syntax error; it was rerun with a compatible `curl.exe` status-code command.
+
+### Deviations from the specification
+
+- No `vercel.json` was created because the standard Vite configuration is sufficient.
+- No production URL was created or invented.
+- No deployment was performed.
+- No public resume was created or enabled.
+- No public email was enabled.
+
+### Open items / not verified
+
+- Manual CV verification and independent CV approval.
+- Manual verification of LinkedIn profile content.
+- Manual verification of both Streamlit apps' visible pages and wake behavior.
+- CV privacy and PDF filename verification, blocked until the owner supplies an approved PDF.
+- Real-phone layout and keyboard Tab walkthrough.
+- Vercel deployment and production HTTPS checklist.
+
+### Suggested commit message
+
+`test: complete test coverage, fix defects and add README and deployment preparation`
+
+### Owner review
+
+- [ ] Code reviewed
+- [ ] Content checked against the CV
+- [ ] External links manually verified
+- [ ] Final privacy review approved
+- [ ] Ready for GitHub and Vercel
+
+**Review notes:**
+
+T05 is complete. No further implementation task is authorized.
+
+---
+
+## Final project readiness
+
+- Overall status: **Ready for GitHub and Vercel pending manual owner verification**
+- Automated implementation status: Complete
+- Deployment status: Not deployed
+- CV download status: Disabled; approved `public/resume.pdf` pending
+- Public email status: Disabled
+- Production URL status: Not created

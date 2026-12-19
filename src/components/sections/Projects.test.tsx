@@ -17,6 +17,19 @@ describe('Projects', () => {
     expect(githubLinks).toHaveLength(2)
     expect(liveLinks).toHaveLength(2)
 
+    expect(githubLinks.map((link) => link.getAttribute('href'))).toEqual(
+      expect.arrayContaining([
+        'https://github.com/AnuragS73/2-Stage-Loan-Approval-System',
+        'https://github.com/AnuragS73/customer_churn',
+      ]),
+    )
+    expect(liveLinks.map((link) => link.getAttribute('href'))).toEqual(
+      expect.arrayContaining([
+        'https://2-stage-loan-approval-system-anurags73.streamlit.app/',
+        'https://customerchurn-anurags73.streamlit.app/',
+      ]),
+    )
+
     for (const link of [...githubLinks, ...liveLinks]) {
       expect(link).toHaveAttribute('target', '_blank')
       expect(link).toHaveAttribute('rel', 'noopener noreferrer')
