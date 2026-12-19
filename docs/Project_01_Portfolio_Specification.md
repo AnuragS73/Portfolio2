@@ -64,7 +64,6 @@ Key decisions made in this specification:
 | LinkedIn | https://www.linkedin.com/in/anusarsarkar73/ |
 | GitHub | https://github.com/AnuragS73 |
 | Existing online portfolio | https://anurag-sarkar-bidata-z05r1gx.gamma.site/ |
-| Availability stated | Available for immediate joining; seeking Business Analyst, Data Analyst and BI roles |
 | Current focus | Learning Deep Learning and Generative AI (LangChain, LangGraph, RAG) |
 
 The LinkedIn, GitHub, portfolio and project links were read from the hyperlinks embedded in the CV PDF. They were not typed in the CV text itself, so please open each one once to confirm it is still correct before publishing.
@@ -276,7 +275,7 @@ Allowed: colour, border and shadow transitions of 150–200ms; a 2px card lift o
 
 ### 7.7 Hero composition (content order)
 
-1. Eyebrow: "Senior BI & Data Analyst" (optional small availability badge from `personal.availability`)
+1. Eyebrow: "Senior BI & Data Analyst"
 2. `h1`: Anurag Sarkar
 3. Tagline
 4. Short introduction (2–3 sentences)
@@ -404,7 +403,6 @@ export interface PersonalInfo {
   summary: string;
   location: string;                 // city level only
   yearsOfExperience: string;        // "7+" exactly as in the CV
-  availability?: string;
   currentFocus?: string;
   domainExpertise: DomainExpertise[];
   highlights: Highlight[];
@@ -538,7 +536,6 @@ This section is the content that goes into `src/data/portfolio.ts`. Copilot must
 | tagline | Turning complex data into trusted, decision-ready analytics. |
 | location | Bengaluru, India |
 | yearsOfExperience | 7+ |
-| availability | Available for immediate joining · Open to Business Analyst, Data Analyst and BI roles |
 | currentFocus | Currently expanding knowledge in Deep Learning and Generative AI (LangChain, LangGraph, RAG). |
 | shortIntro | I design enterprise Power BI dashboards, data models and automated reporting for asset management and gaming teams. My work spans SQL-driven data modelling, analytics automation and KPI development that supports stakeholder decisions. |
 
@@ -1148,7 +1145,7 @@ STEPS
    - md and up: horizontal nav built from portfolio.navigation
    - below md: hamburger button (lucide Menu / X) with aria-label, aria-expanded and aria-controls; the panel closes when a link is clicked and when Escape is pressed
    - nav element has aria-label "Primary"
-5. Create src/components/sections/Hero.tsx using the order: eyebrow (designation + optional availability), h1 full name, tagline, short intro, stat strip from heroStats, buttons View Projects (#projects), Contact Me (#contact), Download CV. Render Download CV (lucide Download icon, href = resume.path, download = resume.fileName) ONLY when resume.enabled is true.
+5. Create src/components/sections/Hero.tsx using the order: designation eyebrow, h1 full name, tagline, short intro, stat strip from heroStats, buttons View Projects (#projects), Contact Me (#contact), Download CV. Render Download CV (lucide Download icon, href = resume.path, download = resume.fileName) ONLY when resume.enabled is true.
 6. Update src/App.tsx: SkipLink, Header, <main id="main"> with Hero, then temporary placeholder anchors for #about, #experience, #skills, #projects, #education, #contact, each visibly labelled "Coming in T03" or "Coming in T04" so nav links do not break. App imports `portfolio` and passes data to components as props; components do not import the data file directly.
 7. Style: dark navy background, blue accents, system fonts, container max-w-6xl, padding 16/24/32px, subtle hover transitions only (150-200ms). No external images, no animations beyond hover/focus.
 8. Tests (Vitest + Testing Library):

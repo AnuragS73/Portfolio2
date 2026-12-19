@@ -11,8 +11,8 @@
 
 | Task | Status | Started | Completed | Approved by owner |
 |---|---|---|---|---|
-| T01 | Awaiting review | 2026-12-19 | 2026-12-19 | No |
-| T02 | Not started | | | |
+| T01 | Approved | 2026-12-19 | 2026-12-19 | Yes |
+| T02 | Awaiting review | 2026-12-19 | 2026-12-19 | No |
 | T03 | Not started | | | |
 | T04 | Not started | | | |
 | T05 | Not started | | | |
@@ -138,7 +138,124 @@ T02 must not begin until the owner approves T01.
 
 ---
 
-## T02 readiness status
+## T02 — Centralized portfolio data, application layout, Header and Hero
 
-- T02 is not started.
-- T02 is ready to begin only after written owner approval of T01.
+**Date:** 2026-12-19
+**Status:** Awaiting review
+
+### Readiness and scope
+
+- T01 was approved by the owner's implementation authorization.
+- T02 implemented only the typed data layer, reusable UI components, layout, Header and Hero.
+- T03 and later section implementations were not added.
+- No professional facts were fabricated.
+- Public email display remains disabled.
+- Download CV remains disabled because no approved `public/resume.pdf` exists.
+
+### Work completed
+
+- Created `src/types/portfolio.ts` with the Section 11 interfaces.
+- Created `src/data/portfolio.ts` with the complete CV-derived content from Section 12.
+- Set `resume.enabled` to `false`.
+- Set `showEmailPublicly` to `false`.
+- Added reusable Container, Section, Button, Badge, Card and ExternalLink components.
+- Added SkipLink and the sticky responsive Header.
+- Added Header desktop/mobile navigation with Escape and link-click closing behavior.
+- Added the Hero with designation, availability, name, tagline, introduction, four CV-backed stats and primary buttons.
+- Added temporary T03/T04 placeholders and kept all navigation anchors targetable.
+- Added data, Header and Hero tests.
+- Removed the immediate-joiner/availability badge and its availability field from the portfolio data model and Hero UI.
+
+### Files created or modified
+
+- `src/types/portfolio.ts`
+- `src/data/portfolio.ts`
+- `src/data/portfolio.test.ts`
+- `src/components/ui/Container.tsx`
+- `src/components/ui/Section.tsx`
+- `src/components/ui/Button.tsx`
+- `src/components/ui/Badge.tsx`
+- `src/components/ui/Card.tsx`
+- `src/components/ui/ExternalLink.tsx`
+- `src/components/layout/SkipLink.tsx`
+- `src/components/layout/Header.tsx`
+- `src/components/layout/Header.test.tsx`
+- `src/components/sections/Hero.tsx`
+- `src/components/sections/Hero.test.tsx`
+- `src/App.tsx`
+- `src/App.test.tsx`
+- `docs/implementation-log.md`
+
+### Commands run and results
+
+| Command | Result | Notes |
+|---|---|---|
+| `npm run lint` | Pass | ESLint completed with exit code 0 |
+| `npm run test` | Pass | 4 test files passed; 8 tests passed |
+| `npm run build` | Pass | Strict TypeScript build and Vite production build completed |
+| `npm run dev -- --host 127.0.0.1` | Pass | Server served the T02 page at `http://127.0.0.1:5173/` |
+
+### Automated checks performed
+
+- Portfolio required data fields are non-empty.
+- Experience is ordered Affine Analytics before Financial Fabric LLC.
+- Every defined project URL begins with `https://`.
+- Resume is disabled by default.
+- No `phone` property or phone-like text exists in the serialized portfolio data.
+- Header navigation labels render.
+- Mobile menu toggle changes `aria-expanded`.
+- Escape closes the mobile menu.
+- Hero renders name, designation and primary buttons.
+- Download CV is absent when disabled and present when enabled.
+- App renders the Anurag Sarkar h1.
+
+### Manual/browser checks performed
+
+| Check | Result | Notes |
+|---|---|---|
+| 375px layout | Pass | Mobile hamburger visible; no horizontal overflow detected |
+| 768px layout | Pass | Desktop breakpoint navigation visible; no horizontal overflow detected |
+| 1280px layout | Pass | Desktop navigation visible; no horizontal overflow detected |
+| Mobile menu open/close | Pass | `aria-expanded` changed true to false; menu panel opened and Escape closed it |
+| Download CV visibility | Pass | No Download CV link rendered with `resume.enabled: false` |
+| Page title | Pass | Browser reported "Anurag Sarkar — Senior BI & Data Analyst" |
+
+### Issues encountered and resolutions
+
+- No T02 implementation errors or test failures occurred.
+- The initial App smoke test was updated from the T01 placeholder heading to the T02 Anurag Sarkar heading.
+
+### Deviations from the specification
+
+- No T02 dependency additions or upgrades were introduced.
+- Temporary T03/T04 placeholders are present as required and will be replaced in later tasks.
+- No external-link verification was performed; existing links remain pending manual verification.
+
+### Open items / not verified
+
+- Independent CV verification before production deployment.
+- Manual verification of LinkedIn, GitHub, portfolio and project links.
+- Approved public `resume.pdf`.
+- T03 and T04 content sections.
+- Final production deployment.
+
+### Suggested commit message
+
+`feat: add typed portfolio data, shared UI components, Header and Hero`
+
+### Owner review
+
+- [ ] Code reviewed
+- [ ] Content checked against the CV
+- [ ] Approved to proceed
+
+**Review notes:**
+
+T03 must not begin until the owner approves T02.
+
+---
+
+## T03 readiness status
+
+- T03 is not started.
+- T03 is ready to begin only after written owner approval of T02.
