@@ -1,4 +1,4 @@
-# Anurag Sarkar Portfolio
+# Anurag Sarkar Portfolio (Vibe Coding Project)
 
 A responsive, static single-page portfolio for Anurag Sarkar, Senior BI & Data Analyst.
 
