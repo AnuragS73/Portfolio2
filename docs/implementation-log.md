@@ -13,8 +13,8 @@
 |---|---|---|---|---|
 | T01 | Approved | 2026-12-19 | 2026-12-19 | Yes |
 | T02 | Approved | 2026-12-19 | 2026-12-19 | Yes |
-| T03 | Awaiting review | 2026-12-19 | 2026-12-19 | No |
-| T04 | Not started | | | |
+| T03 | Approved | 2026-12-19 | 2026-12-19 | Yes |
+| T04 | Awaiting review | 2026-12-19 | 2026-12-19 | No |
 | T05 | Not started | | | |
 
 ---
@@ -352,7 +352,104 @@ T04 must not begin until the owner approves T03.
 
 ---
 
-## T04 readiness status
+## T04 — Contact, Footer, Download CV functionality, responsive layouts and accessibility
 
-- T04 is not started.
-- T04 is ready to begin only after written owner approval of T03.
+**Date:** 2026-12-19
+**Status:** Awaiting review
+
+### Work completed
+
+- Added the Contact section from centralized contact data.
+- Hid the email entry because `showEmailPublicly` is `false`.
+- Added LinkedIn, GitHub and existing portfolio contact cards.
+- Added no contact form or input fields.
+- Added a Footer with the full name, dynamic year, footer navigation and professional social links.
+- Confirmed `public/resume.pdf` does not exist, so `resume.enabled` remains `false` and no download button is rendered.
+- Added overflow protection and reduced-motion-aware smooth scrolling.
+- Retained visible focus-ring styles and distinct Header/Footer navigation labels.
+- Integrated Contact and Footer into `App.tsx`.
+- Removed the remaining T04 placeholder.
+
+### Files created or modified
+
+- `src/components/sections/Contact.tsx`
+- `src/components/sections/Contact.test.tsx`
+- `src/components/layout/Footer.tsx`
+- `src/components/layout/Footer.test.tsx`
+- `src/App.tsx`
+- `src/App.test.tsx`
+- `src/index.css`
+- `docs/implementation-log.md`
+
+### Commands run and results
+
+| Command | Result | Notes |
+|---|---|---|
+| `npm run lint` | Pass | ESLint completed with exit code 0 |
+| `npm run test` | Pass | 10 test files passed; 15 tests passed |
+| `npm run build` | Pass | Strict TypeScript and Vite production build completed |
+| `npm run dev -- --host 127.0.0.1` | Pass | Live page served and checked at `http://127.0.0.1:5173/` |
+
+### Automated checks performed
+
+- Contact shows LinkedIn and GitHub while hiding email.
+- Contact contains no form or input element.
+- Footer renders the name, current year and Footer navigation.
+- App exposes exactly one `h1`.
+- App renders `main`, every section ID and `footer`.
+- All T04 placeholders are removed.
+- Download CV state is disabled and no CV link renders.
+
+### Manual/browser checks performed
+
+| Check | Result | Notes |
+|---|---|---|
+| 320px layout | Pass | No horizontal overflow |
+| 375px layout | Pass | No horizontal overflow |
+| 768px layout | Pass | No horizontal overflow |
+| 1024px layout | Pass | No horizontal overflow |
+| 1280px layout | Pass | No horizontal overflow |
+| Navigation targets | Pass | Every Header anchor resolves to an existing section ID |
+| Mobile menu Escape behavior | Pass | `aria-expanded` changed true to false |
+| Professional links | Pass | LinkedIn, GitHub and existing portfolio links resolve from data with `target="_blank"` and `rel="noopener noreferrer"` |
+| Download CV | Pass / pending file | No button rendered because `public/resume.pdf` is absent |
+
+### Issues encountered and resolutions
+
+- No T04 implementation or validation errors occurred.
+
+### Deviations from the specification
+
+- No mirrored CV button was added to Contact because CV download remains disabled.
+- No public resume file was created or enabled.
+- Public email remains hidden.
+
+### Open items / not verified
+
+- Independent CV verification.
+- Manual verification of LinkedIn, GitHub and existing portfolio destinations.
+- Manual verification of project links.
+- Approval and sanitized supply of `public/resume.pdf`.
+- Full keyboard-only end-to-end Tab walk.
+- Production deployment and production URL verification.
+
+### Suggested commit message
+
+`feat: add Contact, Footer, CV download, responsive polish and accessibility fixes`
+
+### Owner review
+
+- [ ] Code reviewed
+- [ ] Content checked against the CV
+- [ ] Approved to proceed
+
+**Review notes:**
+
+T05 must not begin until the owner approves T04.
+
+---
+
+## T05 readiness status
+
+- T05 is not started.
+- T05 is ready to begin only after written owner approval of T04.

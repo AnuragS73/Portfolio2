@@ -6,9 +6,14 @@ import { Experience } from './components/sections/Experience'
 import { Skills } from './components/sections/Skills'
 import { Projects } from './components/sections/Projects'
 import { EducationCertifications } from './components/sections/EducationCertifications'
+import { Contact } from './components/sections/Contact'
+import { Footer } from './components/layout/Footer'
 import { portfolio } from './data/portfolio'
 
 function App() {
+  const linkedin = portfolio.contacts.find((contact) => contact.type === 'linkedin')
+  const github = portfolio.contacts.find((contact) => contact.type === 'github')
+
   return (
     <>
       <SkipLink />
@@ -20,8 +25,18 @@ function App() {
         <Skills skills={portfolio.skills} />
         <Projects projects={portfolio.projects} />
         <EducationCertifications education={portfolio.education} certifications={portfolio.certifications} />
-        <div id="contact" className="mx-auto max-w-6xl px-4 py-12 text-ink-300 sm:px-6 lg:px-8">Contact section — Coming in T04</div>
+        <Contact
+          contacts={portfolio.contacts}
+          showEmailPublicly={portfolio.showEmailPublicly}
+          resume={portfolio.resume}
+        />
       </main>
+      <Footer
+        personal={portfolio.personal}
+        navigation={portfolio.navigation}
+        linkedinUrl={linkedin?.url ?? ''}
+        githubUrl={github?.url ?? ''}
+      />
     </>
   )
 }
