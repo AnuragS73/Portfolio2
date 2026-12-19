@@ -107,12 +107,14 @@ public/
 
 ## Vercel deployment
 
-The project can be deployed as a standard Vite application:
+The project is deployed as a standard Vite application:
 
 - Framework preset: Vite
 - Build command: `npm run build`
 - Output directory: `dist`
 - Install command: `npm install`
 - Environment variables: none required
+- GitHub repository: https://github.com/AnuragS73/Portfolio2.git
+- Live application: https://portfolio2-livid-psi.vercel.app/
 
-No `vercel.json` is required for the standard Vite setup. Deploy only after manually verifying CV content and all external destinations. Do not copy a production URL into this README or public profiles until it has been verified.
+No `vercel.json` is required for the standard Vite setup.

@@ -4,8 +4,8 @@
 |---|---|
 | Project | Project 01 — Personal Portfolio Website |
 | Owner | Anurag Sarkar |
-| Repository | Local workspace; repository URL not created |
-| Production URL | Not created or verified |
+| Repository | https://github.com/AnuragS73/Portfolio2.git |
+| Production URL | https://portfolio2-livid-psi.vercel.app/ |
 
 ## Task status
 
@@ -616,9 +616,9 @@ No PDF or professional content was modified.
 
 ## Final project readiness
 
-- Overall status: **Ready for GitHub and Vercel pending manual owner verification**
+- Overall status: **Deployed; pending manual owner verification**
 - Automated implementation status: Complete
-- Deployment status: Not deployed
+- Deployment status: Deployed at https://portfolio2-livid-psi.vercel.app/
 - CV download status: Enabled and verified at the HTTP/download level for `public/Anurag_Sarkar_Resume.pdf`
 - Public email status: Disabled
-- Production URL status: Not created
+- Production URL status: https://portfolio2-livid-psi.vercel.app/
