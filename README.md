@@ -13,7 +13,7 @@ A responsive, static single-page portfolio for Anurag Sarkar, Senior BI & Data A
 - Reduced-motion support and visible keyboard focus
 - No backend, database, authentication or analytics
 
-Public email display is disabled. Download CV is disabled until `public/resume.pdf` is supplied and approved.
+Public email display is disabled. Download CV is enabled for the approved public CV at `public/Anurag_Sarkar_Resume.pdf`.
 
 ## Technology stack
 
@@ -60,12 +60,14 @@ Do not add invented achievements, employers, numbers, qualifications or links.
 
 ## CV download
 
-1. Place only an approved, sanitized public CV at `public/resume.pdf`.
+1. Place only an approved, sanitized public CV at `public/Anurag_Sarkar_Resume.pdf`.
 2. Confirm the PDF contains no phone number or private information.
 3. Set `resume.enabled` to `true` in `src/data/portfolio.ts`.
-4. Build and verify `/resume.pdf` before deployment.
+4. Set `resume.path` to `/Anurag_Sarkar_Resume.pdf`.
+5. Set `resume.fileName` to `Anurag_Sarkar_Resume.pdf`.
+6. Build and verify `/Anurag_Sarkar_Resume.pdf` before deployment.
 
-Until then, keep `resume.enabled` false. Public email remains disabled by setting `showEmailPublicly` to `false`.
+Public email remains disabled by setting `showEmailPublicly` to `false`.
 
 ## Scripts
 

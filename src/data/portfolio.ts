@@ -178,8 +178,8 @@ export const portfolio: PortfolioData = {
     { type: 'portfolio', label: 'Online Portfolio', url: 'https://anurag-sarkar-bidata-z05r1gx.gamma.site/', displayValue: 'Existing portfolio site' },
   ],
   resume: {
-    enabled: false,
-    path: '/resume.pdf',
+    enabled: true,
+    path: '/Anurag_Sarkar_Resume.pdf',
     fileName: 'Anurag_Sarkar_Resume.pdf',
   },
   showEmailPublicly: false,

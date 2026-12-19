@@ -45,7 +45,7 @@ Key decisions made in this specification:
 - The CV is the only source of truth. No metrics, links, qualifications or employers have been added beyond what the CV states.
 - The phone number is excluded from the website. Public email display is disabled for now (`showEmailPublicly: false`). It may be enabled only after a separate owner approval.
 - The two client engagements are anonymised in the CV ("gaming", "US investment clients") and must stay anonymous on the site.
-- The Download CV button is disabled for now (`resume.enabled: false`) and will remain disabled until an approved, sanitized `public/resume.pdf` is supplied. The flag controls rendering, not a runtime file check.
+- The Download CV button is enabled for the approved public CV at `public/Anurag_Sarkar_Resume.pdf` (`resume.enabled: true`, `resume.path: "/Anurag_Sarkar_Resume.pdf"`). The flag controls rendering, not a runtime file check.
 
 ---
 
@@ -137,7 +137,7 @@ Success criteria: the site builds without errors, passes lint and tests, renders
 | FR-09 | Education and Certifications list two degrees and one certification. |
 | FR-10 | Contact lists email (if enabled), LinkedIn, GitHub and the existing online portfolio. No form. |
 | FR-11 | Footer shows full name, copyright with the current year, professional links and section navigation. |
-| FR-12 | Download CV button is rendered only when `resume.enabled` is `true`, and links to `/resume.pdf`. |
+| FR-12 | Download CV button is rendered only when `resume.enabled` is `true`, and links to `/Anurag_Sarkar_Resume.pdf`. |
 | FR-13 | Project link buttons render only when the corresponding URL exists. |
 | FR-14 | External links open in a new tab with `rel="noopener noreferrer"`. |
 | FR-15 | All content is read from `src/data/portfolio.ts`; components contain no hard-coded professional facts. |
@@ -311,7 +311,7 @@ portfolio.ts (typed content)
 | Styling | Tailwind utility classes plus a few CSS rules in `index.css` | No CSS-in-JS. |
 | Content | Typed constants in `src/data/portfolio.ts` | Single source, type-checked. |
 | Icons | Lucide React | Inline SVG, tree-shakeable. |
-| Resume | `public/resume.pdf` plus `resume.enabled` flag | Reliable on any static host. |
+| Resume | `public/Anurag_Sarkar_Resume.pdf` plus `resume.enabled` flag | Reliable on any static host. |
 | Section IDs | `about`, `experience`, `skills`, `projects`, `education`, `contact` | Used by nav and footer. |
 
 ### 8.3 Data flow
@@ -750,8 +750,8 @@ Show the email entry only when `showEmailPublicly` is `true`. Public email displ
 
 | Field | Value |
 |---|---|
-| enabled | `false` initially. Set to `true` only after the sanitized `public/resume.pdf` is added in T04 or later. |
-| path | /resume.pdf |
+| enabled | `true` after the approved public CV was added. |
+| path | /Anurag_Sarkar_Resume.pdf |
 | fileName | Anurag_Sarkar_Resume.pdf |
 
 ### 12.10 SEO and metadata

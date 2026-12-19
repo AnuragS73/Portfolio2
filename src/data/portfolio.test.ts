@@ -27,12 +27,14 @@ describe('portfolio data', () => {
     expect(portfolio.experience[1].id).toBe('financial-fabric')
   })
 
-  it('uses valid project URLs and keeps resume disabled', () => {
+  it('uses valid project URLs and enables the approved resume', () => {
     for (const project of portfolio.projects) {
       if (project.githubUrl) expect(project.githubUrl).toMatch(/^https:\/\//)
       if (project.liveUrl) expect(project.liveUrl).toMatch(/^https:\/\//)
     }
-    expect(portfolio.resume.enabled).toBe(false)
+    expect(portfolio.resume.enabled).toBe(true)
+    expect(portfolio.resume.path).toBe('/Anurag_Sarkar_Resume.pdf')
+    expect(portfolio.resume.fileName).toBe('Anurag_Sarkar_Resume.pdf')
   })
 
   it('audits every external URL and phone-like privacy patterns', () => {

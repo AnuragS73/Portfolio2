@@ -575,11 +575,50 @@ T05 is complete. No further implementation task is authorized.
 
 ---
 
+## CV download enablement
+
+**Date:** 2026-12-19
+**Status:** Implemented and verified
+
+### Work completed
+
+- Confirmed the approved public CV exists at `public/Anurag_Sarkar_Resume.pdf`.
+- Set `resume.enabled` to `true`.
+- Set `resume.path` to `/Anurag_Sarkar_Resume.pdf`.
+- Preserved `resume.fileName` as `Anurag_Sarkar_Resume.pdf`.
+- Enabled the existing Hero and optional Contact resume-download rendering through the centralized resume configuration.
+- Updated resume-specific tests and README instructions.
+- Did not modify the PDF or other professional content.
+
+### Validation
+
+| Command | Result |
+|---|---|
+| `npm run lint` | Pass |
+| `npm run test` | Pass; 10 test files and 18 tests passed |
+| `npm run build` | Pass |
+| `npm run preview -- --host 127.0.0.1` | Pass; preview served locally |
+| `curl.exe -I http://127.0.0.1:4173/Anurag_Sarkar_Resume.pdf` | Pass; HTTP 200, `Content-Type: application/pdf`, 28,610 bytes |
+| Download through preview URL | Pass; downloaded 28,610 bytes with SHA-256 matching the source PDF |
+
+### Download verification
+
+- Hero Download CV link: present
+- Hero link `href`: `/Anurag_Sarkar_Resume.pdf`
+- Hero link `download`: `Anurag_Sarkar_Resume.pdf`
+- Contact Download CV link: present under the existing enabled resume configuration
+- Preview PDF response: HTTP 200 and `application/pdf`
+- Source and downloaded SHA-256: `F0ECE3E857E21EEC38D10724A652CABA1D6D8EEE9AD1FA3460A270CE43B6281F`
+
+No PDF or professional content was modified.
+
+---
+
 ## Final project readiness
 
 - Overall status: **Ready for GitHub and Vercel pending manual owner verification**
 - Automated implementation status: Complete
 - Deployment status: Not deployed
-- CV download status: Disabled; approved `public/resume.pdf` pending
+- CV download status: Enabled and verified at the HTTP/download level for `public/Anurag_Sarkar_Resume.pdf`
 - Public email status: Disabled
 - Production URL status: Not created

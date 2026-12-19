@@ -21,9 +21,11 @@ describe('Hero', () => {
     render(
       <Hero
         personal={portfolio.personal}
-        resume={{ ...portfolio.resume, enabled: true, path: '/resume.pdf', fileName: 'Anurag_Sarkar_Resume.pdf' }}
+        resume={{ ...portfolio.resume, enabled: true, path: '/Anurag_Sarkar_Resume.pdf', fileName: 'Anurag_Sarkar_Resume.pdf' }}
       />,
     )
-    expect(screen.getByRole('link', { name: /Download CV/ })).toHaveAttribute('download', 'Anurag_Sarkar_Resume.pdf')
+    const downloadLink = screen.getByRole('link', { name: /Download CV/ })
+    expect(downloadLink).toHaveAttribute('href', '/Anurag_Sarkar_Resume.pdf')
+    expect(downloadLink).toHaveAttribute('download', 'Anurag_Sarkar_Resume.pdf')
   })
 })
