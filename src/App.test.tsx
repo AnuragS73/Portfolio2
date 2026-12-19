@@ -5,5 +5,8 @@ describe('App', () => {
   it('renders the portfolio heading', () => {
     render(<App />)
     expect(screen.getByRole('heading', { name: 'Anurag Sarkar' })).toBeInTheDocument()
+    for (const id of ['about', 'experience', 'skills', 'projects', 'education', 'contact']) {
+      expect(document.getElementById(id)).not.toBeNull()
+    }
   })
 })
